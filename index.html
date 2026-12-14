@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="WordDeal (Словечки) — Offline tactile card word game & Word Solitaire for iPhone and iPad. 4 modes, 4 languages, offline definitions, 125 table & card styles, zero ads." />
+  <title>WordDeal — Card Word Game &amp; Word Solitaire</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --accent-soft: rgba(234, 88, 12, 0.1);
+      --mint: #059669;
+      --mint-soft: rgba(5, 150, 105, 0.12);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0f17;
+        --card: #131926;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --border: #222c3f;
+        --accent: #fb923c;
+        --accent-hover: #f97316;
+        --accent-soft: rgba(251, 146, 60, 0.15);
+        --mint: #34d399;
+        --mint-soft: rgba(52, 211, 153, 0.14);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 28px 16px 64px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    select.lang-select {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 28px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4.5vw, 44px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+    .hero p {
+      margin: 0 auto 24px;
+      max-width: 640px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: #ea580c;
+      color: #ffffff;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 15px;
+      transition: background 0.15s ease;
+    }
+    .btn-primary:hover {
+      background: #c2410c;
+    }
+    .btn-primary.coming-soon {
+      cursor: default;
+      opacity: 0.92;
+    }
+    .btn-secondary {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 15px;
+    }
+    .spotlight {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 26px;
+      margin-bottom: 20px;
+    }
+    .spotlight-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--mint);
+      background: var(--mint-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+    .spotlight h2 {
+      margin: 0 0 8px;
+      font-size: clamp(19px, 2.6vw, 23px);
+      letter-spacing: -0.015em;
+    }
+    .spotlight p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 780px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 40px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="logo" id="logo">WordDeal</div>
+      <select id="lang-select" class="lang-select" aria-label="Language">
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+        <option value="es">Español</option>
+        <option value="de">Deutsch</option>
+      </select>
+    </nav>
+    <main id="app"></main>
+    <footer id="footer"></footer>
+  </div>
+
+  <script>
+    // Replace XXXXXXXXXX with your numeric Apple ID from App Store Connect (App Information -> Apple ID)
+    const APP_STORE_URL = "https://apps.apple.com/app/idXXXXXXXXXX";
+
+    const T = {
+      en: {
+        dir: "ltr",
+        brand: "WordDeal",
+        pageTitle: "WordDeal — Card Word Game & Word Solitaire",
+        badge: "VERSION 1.0 • iOS & iPadOS",
+        title: "Build Clever Words from Tabletop Cards",
+        desc: "A tactile card word game & Word Solitaire inspired by classic tabletop word decks. Combine letters, digraphs, and wildcards against smart AI rivals — 100% offline and completely ad-free.",
+        cta: "Download on the App Store",
+        ctaSoon: "Coming Soon on the App Store",
+        legal: "Privacy Policy & Terms",
+        spotBadge: "OFFLINE & AD-FREE",
+        spotTitle: "125 Table & Card Styles — One-Time Pro, Zero Subscriptions",
+        spotDesc: "Personalize your table with 5 textured surfaces (Chalkboard, Emerald Felt, Walnut Table, Midnight Velvet, Ruby Salon), 5 card face designs, and 5 illustrated card backs. Play free forever with zero ads, or unlock everything permanently with a single WordDeal Pro purchase including Family Sharing.",
+        cards: [
+          ["4 Competitive Modes", "Master Classic, Speed Race, Relaxed, and Full Deck rules using single letters, high-value digraphs (TH, QU, ER, IN), and wildcards."],
+          ["Solo Word Solitaire", "Clear 8 volumetric card piles (16 to 120 cards) using clever words, free slots, step-by-step undo, and gentle hints."],
+          ["Smart AI Opponents", "Challenge 1 to 7 AI rivals around the table across 5 difficulty levels — from friendly Novice up to Erudite and Professor."],
+          ["4 Languages & Definitions", "Play in English, Russian (~1.7M words), Spanish, and German. Mix any UI language with any deck and tap laid words for offline meanings."],
+          ["5 Balanced Deck Presets", "Switch up every match with Classic, Letters Only, Vowel-Rich, Hardcore, and Compact (80) deck configurations."],
+          ["Stats, Game Center & iCloud", "Track personal records, 5 word rarity tiers, and 22 achievements with optional Game Center leaderboards and private iCloud sync across iPhone & iPad."]
+        ],
+        support: "Support"
+      },
+      ru: {
+        dir: "ltr",
+        brand: "Словечки",
+        pageTitle: "Словечки — карточная игра в слова и пасьянс",
+        badge: "ВЕРСИЯ 1.0 • iOS и iPadOS",
+        title: "Собирайте слова из настольных карт",
+        desc: "Уютная и азартная карточная игра в слова и одиночный пасьянс, вдохновлённые классической настольной колодой. Буквы, сочетания и пустышки — полностью офлайн и без единого рекламного баннера.",
+        cta: "Скачать в App Store",
+        ctaSoon: "Скоро в App Store",
+        legal: "Конфиденциальность и Условия",
+        spotBadge: "ОФЛАЙН И БЕЗ РЕКЛАМЫ",
+        spotTitle: "125 комбинаций стиля — разовая покупка без подписок",
+        spotDesc: "Настройте стол под настроение: 5 фактурных поверхностей (Грифельная доска, Изумрудное сукно, Ореховый стол, Ночной бархат, Рубиновый салон), 5 дизайнов карт и 5 узорных рубашек. Базовая версия бесплатна навсегда и без рекламы, а разовая покупка «Словечки Pro» с Семейным доступом открывает всё сразу.",
+        cards: [
+          ["4 режима партии", "Играйте по правилам «Классика», «Кто быстрее», «Простой» и «До всей колоды» с буквами, диграфами (СТ, КО, ПР, РА) и пустышками."],
+          ["Одиночный «Пасьянс»", "Разбирайте 8 объёмных стопок от 16 до 120 карт, используя свободные слоты, отмену хода и мягкие подсказки."],
+          ["Умные соперники ИИ", "От 1 до 7 соперников за одним столом и 5 уровней мастерства — от «Новичка» до «Эрудита» и настоящего «Профессора»."],
+          ["4 языка и толкования", "Русский (1,7 млн слов), English, Español и Deutsch. Язык интерфейса и язык колоды переключаются независимо, а значения слов открываются по нажатию."],
+          ["5 вариантов колод", "Меняйте характер игры: «Классическая», «Только буквы», «Больше гласных», «Хардкор» и «Компактная (80)»."],
+          ["Статистика, Game Center и iCloud", "5 уровней редкости слов, 22 достижения, таблицы лидеров Game Center и приватная синхронизация iCloud между iPhone и iPad."]
+        ],
+        support: "Поддержка"
+      },
+      es: {
+        dir: "ltr",
+        brand: "WordDeal",
+        pageTitle: "WordDeal — Cartas, Palabras y Solitario",
+        badge: "VERSIÓN 1.0 • iOS y iPadOS",
+        title: "Forma palabras brillantes con cartas de mesa",
+        desc: "Un juego de palabras con cartas y Solitario de palabras inspirado en los clásicos juegos de mesa. Combina letras, dígrafos y comodines frente a rivales IA — 100 % sin conexión y sin anuncios.",
+        cta: "Descargar en App Store",
+        ctaSoon: "Próximamente en App Store",
+        legal: "Privacidad y Términos",
+        spotBadge: "SIN CONEXIÓN Y SIN ANUNCIOS",
+        spotTitle: "125 estilos de mesa y cartas — Pago único, sin suscripciones",
+        spotDesc: "Personaliza cada partida con 5 mesas con textura (Pizarra, Tapete Esmeralda, Mesa de Nogal, Terciopelo Nocturno y Salón Rubí), 5 diseños de cartas y 5 reversos ilustrados. Juega gratis para siempre sin anuncios o desbloquea todo con una única compra de WordDeal Pro con En familia incluido.",
+        cards: [
+          ["4 modos competitivos", "Domina los modos Clásico, Carrera, Relajado y Mazo completo combinando letras, dígrafos (CH, LL, RR, QU, ES) y comodines."],
+          ["Solitario de palabras", "Despeja 8 pilas de cartas (de 16 a 120 cartas) con palabras ingeniosas, espacios libres, deshacer y pistas suaves."],
+          ["Rivales IA inteligentes", "Enfréntate a entre 1 y 7 oponentes IA en 5 niveles de dificultad, desde Principiante hasta Erudito y Profesor."],
+          ["4 idiomas y definiciones", "Juega en Español, English, Русский y Deutsch. Combina cualquier idioma de interfaz con cualquier mazo y consulta significados sin conexión."],
+          ["5 variantes de mazo", "Varía cada partida con Clásico, Solo letras, Con vocales, Extremo y Compacto (80)."],
+          ["Estadísticas, Game Center e iCloud", "5 niveles de rareza, 22 logros, marcadores opcionales de Game Center y sincronización privada con iCloud entre iPhone y iPad."]
+        ],
+        support: "Soporte"
+      },
+      de: {
+        dir: "ltr",
+        brand: "WordDeal",
+        pageTitle: "WordDeal — Wort-Kartenspiel & Wort-Solitär",
+        badge: "VERSION 1.0 • iOS & iPadOS",
+        title: "Bilde clevere Wörter aus Tischkarten",
+        desc: "Ein taktisches Wort-Kartenspiel & Wort-Solitär im Stil klassischer Brettspiele. Kombiniere Buchstaben, Digraphen und Joker gegen kluge KI-Gegner — 100 % offline und komplett werbefrei.",
+        cta: "Im App Store laden",
+        ctaSoon: "Bald im App Store",
+        legal: "Datenschutz & Bedingungen",
+        spotBadge: "OFFLINE & WERBEFREI",
+        spotTitle: "125 Tisch- & Kartenstile — Einmalkauf ohne Abo",
+        spotDesc: "Gestalte deinen Spieltisch mit 5 edlen Oberflächen (Schiefertafel, Smaragdfilz, Walnusstisch, Nachtsamt, Rubinsalon), 5 Kartendesigns und 5 illustrierten Rückseiten. Dauerhaft kostenlos und ohne Werbung spielbar — oder schalte mit einem einmaligen Kauf von WordDeal Pro (inkl. Familienfreigabe) alles frei.",
+        cards: [
+          ["4 Spielmodi", "Meistere Klassisch, Wettrennen, Entspannt und Ganzes Deck mit Buchstaben (inkl. Ä, Ö, Ü), Digraphen (CH, EI, EN, ST, CK) und Jokern."],
+          ["Wort-Solitär", "Räume 8 gestapelte Kartenstapel (16 bis 120 Karten) mit klugen Wörtern, freien Ablagen, Rückgängig und sanften Tipps ab."],
+          ["Intelligente KI-Gegner", "Fordere 1 bis 7 KI-Bots am Tisch in 5 Schwierigkeitsstufen heraus — vom Neuling bis zu Kenner und Professor."],
+          ["4 Sprachen & Bedeutungen", "Spiele auf Deutsch, English, Español und Русский. Kombiniere App-Sprache und Deck frei und lies Wortbedeutungen offline per Tipp."],
+          ["5 ausgewogene Decks", "Sorge für Abwechslung mit Klassisch, Nur Buchstaben, Vokalreich, Extrem und Kompakt (80)."],
+          ["Statistik, Game Center & iCloud", "5 Wortseltenheits-Stufen, 22 Erfolge, optionale Game Center-Bestenlisten und privater iCloud-Sync zwischen iPhone und iPad."]
+        ],
+        support: "Support"
+      }
+    };
+
+    function render(lang) {
+      const d = T[lang] || T.en;
+      const hasStoreUrl = APP_STORE_URL && !APP_STORE_URL.includes("XXXXXXXXXX");
+      document.documentElement.lang = lang;
+      document.documentElement.dir = d.dir;
+      document.title = d.pageTitle;
+      document.getElementById("logo").textContent = d.brand;
+      document.getElementById("lang-select").value = lang;
+
+      const ctaHtml = hasStoreUrl
+        ? `<a class="btn-primary" href="${APP_STORE_URL}" target="_blank" rel="noopener noreferrer">${d.cta}</a>`
+        : `<span class="btn-primary coming-soon">${d.ctaSoon}</span>`;
+
+      document.getElementById("app").innerHTML = `
+        <section class="hero">
+          <span class="badge">${d.badge}</span>
+          <h1>${d.title}</h1>
+          <p>${d.desc}</p>
+          <div class="actions">
+            ${ctaHtml}
+            <a class="btn-secondary" href="legal.html?lang=${lang}">${d.legal}</a>
+          </div>
+        </section>
+        <section class="spotlight">
+          <span class="spotlight-badge">${d.spotBadge}</span>
+          <h2>${d.spotTitle}</h2>
+          <p>${d.spotDesc}</p>
+        </section>
+        <section class="grid">
+          ${d.cards.map(([t, b]) => `<div class="card"><h3>${t}</h3><p>${b}</p></div>`).join("")}
+        </section>
+      `;
+      document.getElementById("footer").innerHTML = `
+        &copy; 2026 ${d.brand} &bull; Artem Apokin &bull;
+        <a href="legal.html?lang=${lang}#contact">${d.support}</a> &bull;
+        <a href="legal.html?lang=${lang}">${d.legal}</a>
+      `;
+    }
+
+    function detectLang() {
+      const q = new URLSearchParams(location.search).get("lang");
+      if (q && T[q]) return q;
+      const nav = (navigator.language || "en").toLowerCase();
+      const base = nav.split("-")[0];
+      return T[base] ? base : "en";
+    }
+
+    document.getElementById("lang-select").addEventListener("change", e => render(e.target.value));
+    render(detectLang());
+  </script>
+</body>
+</html>
